@@ -76,7 +76,7 @@
   - รพ.ขอนแก่น2 — ucUD (ผ่าน ButtonColor และ StatusBT) (ts_KK2)
 
 - การใช้ยาของผู้ป่วย
-  - การใช้ยาของผู้ป่วยใน — ucDgvIPDDrugUse (tsIPDDrugUse)
+  - การใช้ยาของผู้ป่วยใน — ucDgvIPDDrugUse (tsIPDDrugUse) — เว็บเพิ่มแล้ว 2 พ.ย. 2026: `/ipd/reports/ipd-drug-use` ดู [รายละเอียด](REPORT-IPD-DRUG-USE.md)
   - การจ่ายยาแยกแต่ละรายการ — ucOrderDrugUse (tsOrderDrugUse)
   - การจ่ายยาแยกตามสิทธิ์ — ucOrderRight (tsOrderRight)
   - มูลค่าการจ่ายยา — ucOrderCost (tsOrderCost)

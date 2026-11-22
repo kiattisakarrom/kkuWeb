@@ -46,7 +46,7 @@ export default function ScreeningStat() {
   const orderdate = query.get('orderdate') ?? today();
   const search = query.get('search') || '';
   const mode = query.get('mode') ?? 'continue-wait';
-  const modeConfig = Object.hasOwn(screeningModes, mode)
+  const modeConfig = Object.prototype.hasOwnProperty.call(screeningModes, mode)
     ? screeningModes[mode]
     : null;
   const modeName = modeConfig?.label || 'ไม่ทราบโหมด';

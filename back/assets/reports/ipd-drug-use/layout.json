@@ -1,0 +1,627 @@
+{
+    "source":  "Report/Sendmix/crpIPDDrugUse.rpt",
+    "pageWidth":  11187,
+    "pageHeight":  16120,
+    "margins":  {
+                    "left":  360,
+                    "right":  360,
+                    "bottom":  360,
+                    "top":  360
+                },
+    "groups":  [
+                   {
+                       "field":  "medicalsupplies"
+                   },
+                   {
+                       "field":  "orderitemcode"
+                   }
+               ],
+    "sorts":  [
+                  {
+                      "field":  "medicalsupplies",
+                      "direction":  "AscendingOrder"
+                  },
+                  {
+                      "field":  "orderitemcode",
+                      "direction":  "AscendingOrder"
+                  }
+              ],
+    "formulas":  [
+                     {
+                         "name":  "sumED",
+                         "text":  "Sum ({IPDDrugUse.ed})"
+                     },
+                     {
+                         "name":  "sumNED",
+                         "text":  "Sum ({IPDDrugUse.ned})"
+                     },
+                     {
+                         "name":  "sumTotal",
+                         "text":  "Sum ({IPDDrugUse.ed}) + Sum ({IPDDrugUse.ned}) + Sum ({IPDDrugUse.etc})"
+                     }
+                 ],
+    "sections":  [
+                     {
+                         "name":  "Section1",
+                         "kind":  "ReportHeader",
+                         "height":  2176,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Picture2",
+                                             "kind":  "PictureObject",
+                                             "left":  1584,
+                                             "top":  0,
+                                             "width":  2040,
+                                             "height":  1696
+                                         },
+                                         {
+                                             "name":  "Text21",
+                                             "kind":  "TextObject",
+                                             "left":  3960,
+                                             "top":  1068,
+                                             "width":  5280,
+                                             "height":  360,
+                                             "text":  " Khon Kaen Hospital\n",
+                                             "font":  "Century",
+                                             "fontSize":  14,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text20",
+                                             "kind":  "TextObject",
+                                             "left":  3840,
+                                             "top":  1428,
+                                             "width":  5520,
+                                             "height":  600,
+                                             "text":  "Address : 54 Sri Chant Rd, Nai Mueang,Mueang Khon Kaen, Khon Kaen11000",
+                                             "font":  "Arial",
+                                             "fontSize":  10,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text22",
+                                             "kind":  "TextObject",
+                                             "left":  3840,
+                                             "top":  0,
+                                             "width":  5568,
+                                             "height":  1200,
+                                             "text":  "IPD Drug Use Report",
+                                             "font":  "Angsana New",
+                                             "fontSize":  36,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Line12",
+                                             "kind":  "LineObject",
+                                             "left":  3360,
+                                             "top":  2028,
+                                             "width":  6600,
+                                             "height":  0
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "Section2",
+                         "kind":  "PageHeader",
+                         "height":  1601,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Box1",
+                                             "kind":  "BoxObject",
+                                             "left":  12,
+                                             "top":  0,
+                                             "width":  11148,
+                                             "height":  1560
+                                         },
+                                         {
+                                             "name":  "Text6",
+                                             "kind":  "TextObject",
+                                             "left":  120,
+                                             "top":  120,
+                                             "width":  3840,
+                                             "height":  375,
+                                             "text":  "หอผู้ป่วย : {IPDDrugUse.wardname}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text1",
+                                             "kind":  "TextObject",
+                                             "left":  4080,
+                                             "top":  120,
+                                             "width":  4560,
+                                             "height":  375,
+                                             "text":  "ชื่อผู้ป่วย : {IPDDrugUse.patientnameTH}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text3",
+                                             "kind":  "TextObject",
+                                             "left":  8760,
+                                             "top":  120,
+                                             "width":  2280,
+                                             "height":  375,
+                                             "text":  "อายุ : {IPDDrugUse.patientdob}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text4",
+                                             "kind":  "TextObject",
+                                             "left":  120,
+                                             "top":  480,
+                                             "width":  2400,
+                                             "height":  375,
+                                             "text":  "HN : {IPDDrugUse.hn}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text5",
+                                             "kind":  "TextObject",
+                                             "left":  2520,
+                                             "top":  480,
+                                             "width":  2400,
+                                             "height":  375,
+                                             "text":  "AN : {IPDDrugUse.an}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text7",
+                                             "kind":  "TextObject",
+                                             "left":  4920,
+                                             "top":  480,
+                                             "width":  6120,
+                                             "height":  375,
+                                             "text":  "สิทธิ์ : {IPDDrugUse.rightnameTH}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text9",
+                                             "kind":  "TextObject",
+                                             "left":  120,
+                                             "top":  1080,
+                                             "width":  720,
+                                             "height":  375,
+                                             "text":  "ลำดับ ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text10",
+                                             "kind":  "TextObject",
+                                             "left":  840,
+                                             "top":  1080,
+                                             "width":  4080,
+                                             "height":  375,
+                                             "text":  "รายการ ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text12",
+                                             "kind":  "TextObject",
+                                             "left":  4920,
+                                             "top":  1080,
+                                             "width":  1200,
+                                             "height":  375,
+                                             "text":  "วิธีใช้",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text16",
+                                             "kind":  "TextObject",
+                                             "left":  6120,
+                                             "top":  1080,
+                                             "width":  1200,
+                                             "height":  375,
+                                             "text":  "ความถี่ ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text17",
+                                             "kind":  "TextObject",
+                                             "left":  7320,
+                                             "top":  1080,
+                                             "width":  1200,
+                                             "height":  375,
+                                             "text":  "จำนวนที่จ่าย ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text18",
+                                             "kind":  "TextObject",
+                                             "left":  8520,
+                                             "top":  1080,
+                                             "width":  840,
+                                             "height":  375,
+                                             "text":  "ED ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text19",
+                                             "kind":  "TextObject",
+                                             "left":  9360,
+                                             "top":  1080,
+                                             "width":  840,
+                                             "height":  375,
+                                             "text":  "NED ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text23",
+                                             "kind":  "TextObject",
+                                             "left":  10200,
+                                             "top":  1080,
+                                             "width":  840,
+                                             "height":  375,
+                                             "text":  "อื่นๆ ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "GroupHeaderSection1",
+                         "kind":  "GroupHeader",
+                         "height":  408,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Text8",
+                                             "kind":  "TextObject",
+                                             "left":  120,
+                                             "top":  0,
+                                             "width":  6420,
+                                             "height":  375,
+                                             "text":  "ประเภท : {IPDDrugUse.medicalsupplies}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  15,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "GroupHeaderSection2",
+                         "kind":  "GroupHeader",
+                         "height":  375,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Text11",
+                                             "kind":  "TextObject",
+                                             "left":  672,
+                                             "top":  0,
+                                             "width":  9252,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.orderitemname}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text2",
+                                             "kind":  "TextObject",
+                                             "left":  192,
+                                             "top":  0,
+                                             "width":  432,
+                                             "height":  375,
+                                             "text":  "{#RowNum}.",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "Section3",
+                         "kind":  "Detail",
+                         "height":  376,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Text13",
+                                             "kind":  "TextObject",
+                                             "left":  4920,
+                                             "top":  0,
+                                             "width":  1152,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.instructioncode}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text14",
+                                             "kind":  "TextObject",
+                                             "left":  6096,
+                                             "top":  0,
+                                             "width":  1152,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.frequencycode}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text15",
+                                             "kind":  "TextObject",
+                                             "left":  7272,
+                                             "top":  0,
+                                             "width":  1224,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.orderqty}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  false,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text26",
+                                             "kind":  "TextObject",
+                                             "left":  8508,
+                                             "top":  0,
+                                             "width":  900,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.ed}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text27",
+                                             "kind":  "TextObject",
+                                             "left":  9432,
+                                             "top":  0,
+                                             "width":  924,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.ned}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text28",
+                                             "kind":  "TextObject",
+                                             "left":  10380,
+                                             "top":  0,
+                                             "width":  780,
+                                             "height":  375,
+                                             "text":  "{IPDDrugUse.etc}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  14,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "GroupFooterSection2",
+                         "kind":  "GroupFooter",
+                         "height":  0,
+                         "suppressed":  false,
+                         "objects":  [
+
+                                     ]
+                     },
+                     {
+                         "name":  "GroupFooterSection1",
+                         "kind":  "GroupFooter",
+                         "height":  0,
+                         "suppressed":  false,
+                         "objects":  [
+
+                                     ]
+                     },
+                     {
+                         "name":  "Section4",
+                         "kind":  "ReportFooter",
+                         "height":  1572,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Text29",
+                                             "kind":  "TextObject",
+                                             "left":  8520,
+                                             "top":  360,
+                                             "width":  1044,
+                                             "height":  375,
+                                             "text":  "ED (บาท) :",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "RightAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text30",
+                                             "kind":  "TextObject",
+                                             "left":  8280,
+                                             "top":  720,
+                                             "width":  1320,
+                                             "height":  375,
+                                             "text":  "NED (บาท) :\n ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "RightAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text31",
+                                             "kind":  "TextObject",
+                                             "left":  7560,
+                                             "top":  1080,
+                                             "width":  2040,
+                                             "height":  375,
+                                             "text":  "รวมทั้งสิ้น (บาท) : ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "RightAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text32",
+                                             "kind":  "TextObject",
+                                             "left":  9720,
+                                             "top":  360,
+                                             "width":  1440,
+                                             "height":  375,
+                                             "text":  "{@sumED}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text33",
+                                             "kind":  "TextObject",
+                                             "left":  9720,
+                                             "top":  720,
+                                             "width":  1440,
+                                             "height":  375,
+                                             "text":  "{@sumNED}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text34",
+                                             "kind":  "TextObject",
+                                             "left":  9720,
+                                             "top":  1080,
+                                             "width":  1440,
+                                             "height":  375,
+                                             "text":  "{@sumTotal}",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  16,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "Section5",
+                         "kind":  "PageFooter",
+                         "height":  600,
+                         "suppressed":  false,
+                         "objects":  [
+                                         {
+                                             "name":  "Line1",
+                                             "kind":  "LineObject",
+                                             "left":  12,
+                                             "top":  11,
+                                             "width":  11148,
+                                             "height":  0
+                                         },
+                                         {
+                                             "name":  "Text24",
+                                             "kind":  "TextObject",
+                                             "left":  120,
+                                             "top":  120,
+                                             "width":  2760,
+                                             "height":  375,
+                                             "text":  "เวลาพิมพ์ :  PrintDate PrintTime",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  12,
+                                             "bold":  true,
+                                             "align":  "LeftAlign",
+                                             "canGrow":  false
+                                         },
+                                         {
+                                             "name":  "Text25",
+                                             "kind":  "TextObject",
+                                             "left":  9600,
+                                             "top":  120,
+                                             "width":  1440,
+                                             "height":  375,
+                                             "text":  "หน้า :  PageNumber / TotalPageCount ",
+                                             "font":  "Microsoft Sans Serif",
+                                             "fontSize":  12,
+                                             "bold":  true,
+                                             "align":  "HorizontalCenterAlign",
+                                             "canGrow":  false
+                                         }
+                                     ]
+                     }
+                 ]
+}

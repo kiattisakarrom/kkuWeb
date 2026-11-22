@@ -20,6 +20,7 @@ const { reportRequisitionIvRoutes } = require("./routes/reportRequisitionIvRoute
 const { reportRequisitionFixedStockRoutes } = require("./routes/reportRequisitionFixedStockRoutes");
 const { reportRequisitionIvRadRoutes } = require("./routes/reportRequisitionIvRadRoutes");
 const { reportRequisitionOpdRadRoutes } = require("./routes/reportRequisitionOpdRadRoutes");
+const { reportIpdDrugUseRoutes } = require("./routes/reportIpdDrugUseRoutes");
 
 const IPD_ROOMS = ["001", "010"];
 
@@ -176,6 +177,7 @@ function createApp({ repository, jwtSecret }) {
   app.use('/api/reports/requisition-fixed-stock', reportRequisitionFixedStockRoutes(repository));
   app.use('/api/reports/requisition-ivrad', reportRequisitionIvRadRoutes(repository));
   app.use('/api/reports/requisition-opdrad', reportRequisitionOpdRadRoutes(repository));
+  app.use('/api/reports/ipd-drug-use', reportIpdDrugUseRoutes(repository));
 
   app.use("/api/ipd", (req, res, next) => {
     // IPD keeps its login pharmacy. Screening has its own validated room picker.

@@ -111,6 +111,29 @@ test("only Continue-finished ward totals bypass pharmacy like native; headers/it
   }
 });
 
+test("Patient navigation works without Object.hasOwn on older Safari and still rejects inherited modes", async () => {
+  const { screeningReturnPath } = await import(
+    "../../front/src/components/screening/screeningNavigation.js"
+  );
+  const original = Object.hasOwn;
+  Object.hasOwn = undefined;
+  try {
+    assert.equal(screeningReturnPath(new URLSearchParams()), "");
+    assert.equal(
+      screeningReturnPath(new URLSearchParams("fromScreening=toString")),
+      "",
+    );
+    assert.equal(
+      screeningReturnPath(
+        new URLSearchParams("fromScreening=continue-wait&screenWard=W1"),
+      ),
+      "/ipd/screening?mode=continue-wait&wardCode=W1",
+    );
+  } finally {
+    Object.hasOwn = original;
+  }
+});
+
 test("Continue patient navigation returns to the selected pharmacy and round without using the old prescription ward as the current admission", async () => {
   const { screeningPatientPath, screeningReturnPath } = await import(
     "../../front/src/components/screening/screeningNavigation.js"

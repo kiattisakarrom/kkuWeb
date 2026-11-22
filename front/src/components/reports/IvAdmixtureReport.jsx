@@ -744,7 +744,7 @@ export default function IvAdmixtureReport() {
             {notice}
           </p>
         )}
-        {Object.hasOwn(ivModes, mode) ? (
+        {Object.prototype.hasOwnProperty.call(ivModes, mode) ? (
           <IvContents key={`${mode}:${pageVersion}`} mode={mode} />
         ) : (
           <p role="alert" className="p-4 text-red-700">

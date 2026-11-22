@@ -33,4 +33,5 @@ app.get('/qa/mobile',(req,res)=>{
   res.type('html').send(`<!doctype html><html lang="th"><head><meta charset="utf-8"><title>ทดสอบหน้าจอ 390px — ข้อมูลจำลอง</title></head><body style="margin:0;background:#e5e7eb;display:flex;flex-direction:column;align-items:center;font-family:sans-serif"><p>ทดสอบขนาดหน้าจอ 390 × 600px — ข้อมูลจำลองเท่านั้น</p><nav><a href="?view=ipd">IPD</a> · <a href="?view=screening">Screening</a> · <a href="?view=quick">Quick Order</a></nav><iframe title="หน้าจอมือถือ 390px" src="${target}" style="width:390px;height:600px;border:1px solid #64748b;background:white"></iframe></body></html>`);
 });
 app.use(express.static(dist));app.get('*',(_req,res)=>res.sendFile(path.join(dist,'index.html')));
-app.listen(3108,'127.0.0.1',()=>console.log('Synthetic interaction QA only: http://127.0.0.1:3108/ipd'));
+const qaPort=Number(process.env.QA_PORT||3108);
+app.listen(qaPort,'127.0.0.1',()=>console.log(`Synthetic interaction QA only: http://127.0.0.1:${qaPort}/ipd`));

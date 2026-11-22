@@ -58,7 +58,7 @@ const pdfBlob = (base64) =>
   });
 // These Windows menu entries open the same ucUD form and Crystal template.
 export default function RequisitionIpdReport({ variant = 'ipd' }) {
-  const report = Object.hasOwn(variants, variant)
+  const report = Object.prototype.hasOwnProperty.call(variants, variant)
     ? variants[variant]
     : variants.ipd;
   const label = report.label || report.room;

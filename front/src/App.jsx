@@ -18,10 +18,12 @@ import MedTransferReport from './components/reports/MedTransferReport';
 import PharmcareSummaryReport from './components/reports/PharmcareSummaryReport';
 import WorkloadReport from './components/reports/WorkloadReport';
 import RequisitionIpdReport from './components/reports/RequisitionIpdReport';
+import IpdDrugUseReport from './components/reports/IpdDrugUseReport';
 import { apiMessage, getSessionToken, ipdApi } from './services/ipdApi';
 import { IpdSessionContext } from './services/ipdSession';
 
 function PrivateRoute() {
+  const ipdDrugUse = useMatch('/ipd/reports/ipd-drug-use');
   const screening = useMatch('/ipd/screening');
   const quickOrder = useMatch('/ipd/quick-order');
   const checkout = useMatch('/ipd/checkout');
@@ -97,7 +99,9 @@ function PrivateRoute() {
     );
   return session ? (
     <IpdSessionContext.Provider value={session}>
-      {requisitionOpdRadReport ? (
+      {ipdDrugUse ? (
+        <IpdDrugUseReport />
+      ) : requisitionOpdRadReport ? (
         <RequisitionIpdReport key="opdrad" variant="opdrad" />
       ) : requisitionIvRadReport ? (
         <RequisitionIpdReport key="ivrad" variant="ivrad" />

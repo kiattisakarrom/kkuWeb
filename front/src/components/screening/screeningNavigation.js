@@ -60,7 +60,13 @@ export function screeningPatientPath(
 }
 
 export function screeningReturnPath(query) {
-  if (!Object.hasOwn(screeningModes, query.get('fromScreening'))) return '';
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      screeningModes,
+      query.get('fromScreening')
+    )
+  )
+    return '';
   const params = new URLSearchParams({ mode: query.get('fromScreening') });
   for (const [source, target] of [
     ['screenDate', 'orderdate'],

@@ -30,7 +30,10 @@ export default function PharmcareHistory() {
   const selectedEvent = events.data?.events.find(
     (row) => row.OrderNo === query.get('pcEvent')
   );
-  const kind = Object.hasOwn(pharmcareResources, query.get('pcTab'))
+  const kind = Object.prototype.hasOwnProperty.call(
+    pharmcareResources,
+    query.get('pcTab')
+  )
     ? query.get('pcTab')
     : 'drp';
   const definition = pharmcareResources[kind];
